@@ -26,6 +26,7 @@
 #define SPBLA_SPTRANSPOSE2_CUH
 
 #include <cuda/kernels/bin_search.cuh>
+#include <thrust/sort.h>
 #include <thrust/device_vector.h>
 #include <nsparse/matrix.h>
 
