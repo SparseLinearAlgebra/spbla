@@ -20,7 +20,11 @@ namespace nsparse {
         if (status != cudaSuccess) {
             return status;
         }
+#if CUDART_VERSION >= 13000
+        status = cudaMemPrefetchAsync(*ptr, bytes, cudaMemLocation{cudaMemLocationTypeDevice, device}, 0, NULL);
+#else
         status = cudaMemPrefetchAsync(*ptr, bytes, device, NULL);
+#endif
         return status;
     }
 

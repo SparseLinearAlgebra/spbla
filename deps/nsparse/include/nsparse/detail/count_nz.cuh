@@ -176,7 +176,7 @@ __global__ void count_nz_pwarp_row(
     }
   }
 
-  auto mask = __activemask();
+  unsigned mask = ((1ull << pwarp) - 1) << (threadIdx.x % warpSize / pwarp * pwarp);
   for (auto j = pwarp / 2; j >= 1; j /= 2) {
     nz += __shfl_xor_sync(mask, nz, j);
   }
