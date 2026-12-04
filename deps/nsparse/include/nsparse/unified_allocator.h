@@ -20,7 +20,7 @@ namespace nsparse {
         if (status != cudaSuccess) {
             return status;
         }
-        status = cudaMemPrefetchAsync(*ptr, bytes, device, NULL);
+        status = cudaMemPrefetchAsync(*ptr, bytes, cudaMemLocation{cudaMemLocationTypeDevice, device}, 0, NULL);
         return status;
     }
 
